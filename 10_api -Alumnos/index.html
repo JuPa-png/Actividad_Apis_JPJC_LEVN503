@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="es">
+    <head>
+        <meta charset="UTF-8" />
+        <title>VUE</title>
+        <link rel="stylesheet" href="css/bootstrap.min.css" />
+        <link rel="stylesheet" href="css/estilos.css" />
+        
+    </head>
+    <body>
+        <header class="bg-success text-center text-white">
+            <span class="h2">VUE</span>
+        </header>
+
+        <section class="container-fluid text-center" id="contenedor">
+            <div class="row">
+                <h2 class="col-12">Personajes</h2>
+                
+                <div class="col-12 mt-3 mb-3">
+                    <button class="btn btn-success" @click="filtrarPorCategoria('Saiyan')">Saiyan</button>
+                </div>
+
+                
+                <div class="col-12 p-3 mt-3" v-for="personaje in personajesFiltrados" :key="personaje.id" class="col-6 offset md-3">
+                    <img class="car-img-top" :src="personaje.image" alt="personaje.name">
+                    <div>
+                        <h5>{{personaje.name}}</h5>
+                        <p>{{personaje.ki}}</p>
+                        <h5>Raza: {{personaje.race}}</h5>
+                        <a href="#" class="btn btn-primary">ver mas....</a>
+                    </div>
+
+                </div>
+
+                <div class="col-12 me-2 mt-2">
+
+                </div>
+
+        </div>
+
+        </section> 
+        <footer class="bg-dark text-center text-white">
+            <span class="h2">Frameworks</span>
+        </footer>
+
+        <script src="js/vue3.js"></script>
+        <script src="js/axios.min.js"></script>
+        <!--https://github.com/axios/axios-->
+        <script src="js/funciones.js"></script>
+    </body>
+</html>
